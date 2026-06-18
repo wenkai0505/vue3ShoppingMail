@@ -2,7 +2,7 @@
     <div class="goodItem" @click="handleClickDetail(item.id)">
         <div class="imgBox">
             <img :src="item.picture" alt="" />
-            <div class="btn">ADD TO BAG</div>
+            <!-- <div class="btn">ADD TO BAG</div> -->
         </div>
         <div class="info">
             <div class="text">{{ item.name }}</div>
