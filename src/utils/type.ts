@@ -1,8 +1,9 @@
 //頂部導航列表類型
 export interface TopNavListType {
     title: string;
-    path: string;
+    path?: string;
     iconName: string;
+    action: "navigate" | "logout";
 }
 
 //首頁分類列表類型
@@ -108,4 +109,145 @@ export interface CategoryDetailListType {
     id: string;
     name: string;
     picture: string | null;
+}
+//商品詳情資料類型
+export interface GoodsDetailType {
+    id: string;
+    name: string;
+    spuCode: string;
+    desc: string;
+    price: string;
+    oldPrice: string;
+    discount: number;
+    inventory: number;
+    brand: {
+        id: string;
+        name: string;
+        nameEn: string;
+        logo: string | null;
+        picture: string | null;
+        type: null;
+        desc: string | null;
+        place: null;
+    };
+    salesCount: number;
+    commentCount: number;
+    collectCount: number;
+    mainVideos: [];
+    videoScale: 1;
+    mainPictures: [string];
+    specs: [
+        {
+            name: string;
+            id: string;
+            values: [
+                {
+                    name: string;
+                    picture: string;
+                    desc: string;
+                },
+            ];
+        },
+    ];
+    skus: [
+        {
+            id: string;
+            skuCode: string;
+            price: string;
+            oldPrice: string;
+            inventory: number;
+            picture: string;
+            specs: [
+                {
+                    name: string;
+                    valueName: string;
+                },
+            ];
+        },
+    ];
+    categories: [
+        {
+            id: string;
+            name: string;
+            layer: number;
+            parent: {
+                id: string;
+                name: string;
+                layer: number;
+                parent: string | null;
+            };
+        },
+        {
+            id: string;
+            name: string;
+            layer: number;
+            parent: string | null;
+        },
+    ];
+    details: {
+        pictures: [string];
+        properties: [
+            {
+                name: string;
+                value: string;
+            },
+        ];
+    };
+    isPreSale: boolean;
+    isCollect: boolean | null;
+    recommends: null;
+    userAddresses: string[] | null;
+    similarProducts: [
+        {
+            id: string;
+            name: string;
+            desc: string;
+            price: string;
+            picture: string;
+            orderNum: number;
+        },
+    ];
+    hotByDay: [
+        {
+            id: string;
+            name: string;
+            desc: string;
+            price: string;
+            picture: string;
+            orderNum: number;
+        },
+    ];
+    evaluationInfo: null;
+}
+
+//熱門商品詳情資料類型
+export interface HotGoodsListType {
+    desc: string;
+    id: string;
+    name: string;
+    orderNum: number;
+    picture: string;
+    price: string;
+}
+
+//用戶資料類型
+export interface UserInfoType {
+    id: string;
+    account: string;
+    mobile: string;
+    token: string;
+    avatar: string;
+    nickname: string;
+    gender: string;
+    birthday: string;
+    cityCode: string;
+    provinceCode: string;
+    profession: string;
+}
+
+//用戶登入資料類型
+export interface LoginDate {
+    account: string;
+    password: string;
+    agree: boolean;
 }

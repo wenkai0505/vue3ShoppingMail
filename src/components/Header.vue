@@ -22,7 +22,7 @@
                 <Icon icon="mdi:search" class="icon" />
                 <input type="text" placeholder="Search" />
             </div>
-            <div class="buttonBox">
+            <div class="buttonBox" v-if="isLogin">
                 <div class="box order">
                     <Icon icon="mdi:file-document-outline" />
                     <div class="count">1</div>
@@ -63,9 +63,14 @@ import { getHomeCategoryApi } from "@/apis/home";
 import { ref, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import type { HomeCategoryListType } from "@/utils/type";
+import { useUserStore } from "@/store/userStore";
+import { storeToRefs } from "pinia";
 
 const router = useRouter();
 const route = useRoute();
+
+const userStore = useUserStore();
+const { isLogin } = storeToRefs(userStore);
 
 const isOpen = ref<boolean>(false);
 

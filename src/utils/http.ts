@@ -27,6 +27,13 @@ http.interceptors.response.use(
     function (error) {
         // 超出 2xx 范围的状态码都会触发该函数。
         // 对响应错误做点什么
+
+        //統一錯誤處理
+        // @ts-ignore
+        ElMessage({
+            message: error.response.data.message,
+            type: "error",
+        });
         return Promise.reject(error);
     },
 );

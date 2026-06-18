@@ -17,6 +17,19 @@
                     </el-carousel-item>
                 </el-carousel>
             </div>
+            <!-- <div class="allCategory">
+                <p>全部分類</p>
+                <div class="allCategoryList">
+                    <div
+                        class="allCategoryItem"
+                        v-for="item in category?.children"
+                        :key="item.id"
+                        @click="handleClickSubCategory(item.id)"
+                    >
+                        <p>{{ item.name }}</p>
+                    </div>
+                </div>
+            </div> -->
             <div
                 class="goodsList"
                 v-for="item in category?.children"
@@ -37,12 +50,15 @@
 
 <script setup lang="ts">
 import { getCategoryApi } from "@/apis/category";
-import { useRoute, onBeforeRouteUpdate } from "vue-router";
-import { ref, onMounted } from "vue";
+import { useRoute } from "vue-router";
+import { ref, onMounted, watch } from "vue";
 import { useBannerStore } from "@/store/bannerStore";
 import { storeToRefs } from "pinia";
 import GoodsItem from "@/components/GoodsItem.vue";
 import type { CategoryDetailListType } from "@/utils/type";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const { banners } = storeToRefs(useBannerStore());
 const { getBanner } = useBannerStore();
@@ -50,19 +66,27 @@ const { getBanner } = useBannerStore();
 const route = useRoute();
 
 const category = ref<CategoryDetailListType | null>(null);
-const getCategory = async (categoryId: string) => {
-    const res = await getCategoryApi(categoryId);
+const getCategory = async () => {
+    const res = await getCategoryApi(route.params.id as string);
     category.value = res.data.result;
 };
 
 //路遙變化時重新調用getCategory
-onBeforeRouteUpdate((to) => {
-    const categoryId = to.params.id as string;
-    getCategory(categoryId);
-});
+watch(
+    () => {
+        return route.params.id;
+    },
+    () => {
+        getCategory();
+    },
+);
+
+const handleClickSubCategory = (id: string) => {
+    router.push(`/category/sub/${id}`);
+};
 
 onMounted(() => {
-    getCategory(route.params.id as string);
+    getCategory();
     getBanner();
 });
 </script>
@@ -93,6 +117,15 @@ onMounted(() => {
                         display: block;
                     }
                 }
+            }
+        }
+        .allCategory {
+            @include box(100%, auto);
+            .allCategoryList {
+                @include box(100%, auto);
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
             }
         }
         .goodsList {

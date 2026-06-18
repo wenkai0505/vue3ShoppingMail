@@ -1,5 +1,5 @@
 <template>
-    <div class="goodItem">
+    <div class="goodItem" @click="handleClickDetail(item.id)">
         <div class="imgBox">
             <img :src="item.picture" alt="" />
             <div class="btn">ADD TO BAG</div>
@@ -12,9 +12,16 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from "vue-router";
 defineProps<{
     item: any;
 }>();
+
+const router = useRouter();
+
+const handleClickDetail = (id: string) => {
+    router.push(`/detail/${id}`);
+};
 </script>
 
 <style scoped lang="scss">

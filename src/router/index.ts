@@ -18,6 +18,16 @@ const router = createRouter({
                     name: "Category",
                     component: () => import("@/views/Category.vue"),
                 },
+                {
+                    path: "category/sub/:id",
+                    name: "SubCategory",
+                    component: () => import("@/views/SubCategory.vue"),
+                },
+                {
+                    path: "detail/:id",
+                    name: "Detail",
+                    component: () => import("@/views/Detail.vue"),
+                },
             ],
         },
         {
